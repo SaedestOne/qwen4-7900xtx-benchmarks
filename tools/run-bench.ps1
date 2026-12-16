@@ -49,6 +49,14 @@ $env:STRATA_GR_RDNA_A8             = "1"
 $env:STRATA_QSA_PREFILTER          = "0"
 $env:STRATA_RESIDENT_HEADROOM_GIB  = "4"
 
+# The --background string below records "power plan High performance" as a run
+# condition. Warn (never change) if the machine is on another plan, so published
+# provenance cannot silently disagree with reality.
+$planGuid = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'   # Windows "High performance"
+if ((powercfg /getactivescheme) -notmatch $planGuid) {
+    Log "WARN active power plan is not High performance ($planGuid); set it before benchmarking or the recorded --background condition will be false"
+}
+
 function Stop-ServeStack {
     Get-CimInstance Win32_Process -Filter "Name='strata.exe'" | Where-Object { $_.CommandLine -match '--serve' } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
@@ -107,5 +115,20 @@ for ($i = $WindowStart; $i -le $end; $i++) {
     Start-Sleep -Seconds 15
 }
 
+# --- End-of-window cleanup, verified ---
+# The runner shuts its own engine down; this is the belt-and-braces pass. A serve
+# process leaking past this point would refill VRAM and poison the next batch, so
+# re-check after killing and log what the cards are left holding.
 Stop-ServeStack
+$leftover = @(Get-CimInstance Win32_Process -Filter "Name='strata.exe'" | Where-Object { $_.CommandLine -match '--serve' })
+if ($leftover.Count) {
+    Log "WARN serve process(es) survived cleanup: pid $(($leftover | ForEach-Object { $_.ProcessId }) -join ',')"
+} else {
+    Log "cleanup verified: no strata --serve process remains"
+}
+try {
+    foreach ($s in (Get-Counter '\GPU Adapter Memory(*)\Dedicated Usage').CounterSamples) {
+        Log "adapter $($s.InstanceName): $([math]::Round($s.RawValue / 1MB)) MiB dedicated after cleanup"
+    }
+} catch { Log "could not read GPU adapter memory counters" }
 Log "==== $Label window complete ===="
