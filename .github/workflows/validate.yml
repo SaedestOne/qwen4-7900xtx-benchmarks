@@ -14,9 +14,9 @@ jobs:
     name: results are internally consistent
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -26,19 +26,25 @@ jobs:
       - name: Validate bench-results
         run: python tools/validate_results.py --root bench-results
 
-      - name: Validate archive
+      # The December series predates the result contract and cannot be validated
+      # mechanically. Assert that it is still present and still labelled, so a
+      # future clean-up cannot silently delete data that was once published.
+      - name: Assert the legacy archive is still present and labelled
         run: |
-          if [ -d archive ]; then
-            python tools/validate_results.py --root archive || echo "::warning::archive contains no results.json (legacy series predates the contract)"
-          fi
+          set -eu
+          for dir in archive/*/; do
+            test -f "${dir}README.md" || { echo "::error::${dir} has no README.md"; exit 1; }
+            grep -qi 'retract\|not comparable' "${dir}README.md" || { echo "::error::${dir} does not state why it is archived"; exit 1; }
+          done
+          echo "archive: $(ls -d archive/*/ | wc -l) series still present"
 
   links:
     name: README links and paths resolve
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
