@@ -1,6 +1,6 @@
-# Qwen4-35B-A3B on one RX 7900 XTX — standard-suite benchmarks
+# Qwen4-35B-A3B on one RX 7900 XTX ? standard-suite benchmarks
 
-Ten runs of Qwen4-35B-A3B on a single AMD Radeon RX 7900 XTX 24 GiB, recorded with
+Twenty runs of Qwen4-35B-A3B on a single AMD Radeon RX 7900 XTX 24 GiB, recorded with
 the Strata standard benchmark suite (`standard-v1`, protocol
 `strata-qwen38-thinking-v1-draft.1`), across the two serving configurations I
 actually use. Every number below is reproducible from the committed run records
@@ -9,31 +9,38 @@ and is checked by CI.
 - **Engine:** `strata-q4-lite` component **0.1.49.1** (prebuilt HIP, gfx1100)
 - **Runner:** `strata bench run` 0.2.29, commit `d0974216`
 - **Arms:** `strataai` (UD-Q4_K_XL, thinking on) and `test` (UD-IQ4_XS)
-- **Runs:** 5 per arm, 2.1–2.3 minutes each, 0 failed requests in the 10 published runs
+- **Runs:** 10 per arm (2 batches of 5), 2.0?2.3 minutes each, 0 failed requests in the 20 published runs
 - **Date:** 16 December 2026
 
 ## Headline numbers
 
-Medians over 15 samples per case per arm (3 repetitions × 5 runs), with the observed
+Medians over 30 samples per case per arm (3 repetitions ? 10 runs), with the observed
 range beside them. `capped` = requests that hit the 512-token output cap while still
 generating, which is the normal outcome for a thinking model here.
 
 | Case | Arm | Decode tok/s | Range | Prefill tok/s | TTFT | Capped |
 |---|---|---|---|---|---|---|
-| `short` (~80 tok prompt) | `strataai` UD-Q4_K_XL | **203.4** | 181.3–229.8 | n/a | 0.12 s | 15/15 |
-| `short` | `test` UD-IQ4_XS | **256.9** | 236.3–262.6 | n/a | 0.14 s | 15/15 |
-| `prompt-4k` | `strataai` UD-Q4_K_XL | **185.6** | 158.5–213.5 | 6,078 | 0.69 s | 15/15 |
-| `prompt-4k` | `test` UD-IQ4_XS | **216.5** | 205.6–259.8 | 6,204 | 0.67 s | 15/15 |
-| `prompt-16k` | `strataai` UD-Q4_K_XL | **180.9** | 147.1–220.7 | 6,880 | 2.41 s | 15/15 |
-| `prompt-16k` | `test` UD-IQ4_XS | **231.1** | 202.0–235.7 | 7,012 | 2.34 s | 15/15 |
+| `short` (~80 tok prompt) | `strataai` UD-Q4_K_XL | **209.4** | 181.3?246.2 | n/a | 0.12 s | 30/30 |
+| `short` | `test` UD-IQ4_XS | **256.9** | 235.5?268.6 | n/a | 0.14 s | 30/30 |
+| `prompt-4k` | `strataai` UD-Q4_K_XL | **189.2** | 158.5?226.8 | 6,165 | 0.68 s | 30/30 |
+| `prompt-4k` | `test` UD-IQ4_XS | **216.9** | 205.6?259.8 | 6,166 | 0.67 s | 30/30 |
+| `prompt-16k` | `strataai` UD-Q4_K_XL | **191.5** | 147.1?228.2 | 6,941 | 2.35 s | 30/30 |
+| `prompt-16k` | `test` UD-IQ4_XS | **230.8** | 199.9?240.6 | 7,092 | 2.33 s | 30/30 |
 
 Four requests released at once (server capacity 1): **213.1** tok/s aggregate for
-`strataai`, **237.9** tok/s for `test`, median of 15 rounds each, 0 failed. Each
+`strataai`, **240.7** tok/s for `test`, median of 30 rounds each, 0 failed. Each
 request took a median of 6.18 s (`strataai`) / 5.44 s (`test`) to reach the cap.
 
-Sanity checks, per run: `strataai` 10–11 of 12, `test` 10–11 of 12. The failures are
-`I2` and `R4` — the model wraps required JSON in markdown fences at temperature 1.0.
+Sanity checks, per run: `strataai` 9?11 of 12, `test` 10?11 of 12. The failures are
+`I2` and `R4` ? the model wraps required JSON in markdown fences at temperature 1.0.
 That happens in both arms and is a suite quirk, not a config difference.
+
+> **Note (same-day rerun, cleaner VRAM):** a second 5-run batch per arm was added
+> after the first, with the RX 7900 XTX free of desktop clutter (~116 MiB dedicated
+> before load, desktop apps on the iGPU, RadeonSoftware closed; the first batch ran
+> with ~1.2 GiB of desktop apps on the XTX). The Q4_K_XL arm improved most
+> (+~9% short/16k decode, +~3% prefill/concurrency); IQ4_XS gains were smaller
+> (+~2?3% decode/concurrency). The headline medians above pool all 10 runs per arm.
 
 ## What these numbers are, and what they are not
 

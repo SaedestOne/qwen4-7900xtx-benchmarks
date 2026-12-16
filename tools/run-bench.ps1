@@ -91,7 +91,7 @@ for ($i = $WindowStart; $i -le $end; $i++) {
         "--quantization", $Quant,
         "--model-revision", $Revision,
         "--custom-pack", $CustomPack,
-        "--background", "single display 1x 2560x1440 attached; RadeonSoftware UI closed; power plan High performance; no other GPU clients",
+        "--background", "single display 1x 2560x1440 on iGPU (XTX not display driver); RadeonSoftware UI closed; power plan High performance; no other GPU clients",
         "--load-timeout", "420",
         "--optional-concurrency"
     )
