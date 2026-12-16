@@ -21,7 +21,9 @@ runs, so a third party can run the same thing and compare.
 The runner starts the engine itself (`strata serve --profile <config>`) as a
 child process, so each run gets a cold engine and a fresh model load. Model load
 time is excluded from every reported number; `run.required_duration_s` is the
-timed window.
+timed window. Because the engine is cold every time, there is no cross-run cache
+warmth to control for: a "cold cache" arm would measure the same thing as every
+other run in this archive.
 
 ## 2. Workload
 
@@ -68,6 +70,13 @@ Consequences worth stating plainly:
 - Because settings are fixed by the protocol, the two arms are **not** a
   comparison of sampling choices. They differ in quantisation, thinking, and
   memory layout — see §6.
+
+This override was **verified from the data, not assumed**. In all four published
+IQ4_XS runs, every `prompt-4k` performance request ended with
+`finish_reason: "length"`, an empty `final_answer`, roughly 2,000 characters of
+reasoning, and no first-answer time. That combination is only possible if the
+model was thinking — the profile on its own would have answered immediately.
+So the `test` arm's numbers are genuinely protocol runs, not thinking-off runs.
 
 ## 4. Metric definitions
 
@@ -169,6 +178,14 @@ Recorded per run in `results.json → hardware` and `→ run.command`:
    hotspot temperature; a hot room is a slower card.
 6. Two arms only. There is no baseline for "the same model with a naive setup",
    so these numbers do not prove Strata beats anything.
+7. One IQ4_XS run failed with a non-finite output on long prompts and is
+   documented in `bench-results/_failures/` instead of being averaged in. It
+   reduces that arm's `prompt-4k` / `prompt-16k` sample to four runs.
+8. Thinking length varies between runs. In four of five Q4_K_XL runs every
+   performance request was still reasoning when the 512-token cap arrived; in
+   one run an answer started at 2.86 s. Same config, same workload. Any
+   first-answer or total-time figure therefore has a bimodal distribution and is
+   reported as a median with the cap count beside it.
 
 ## 9. Reproducing
 

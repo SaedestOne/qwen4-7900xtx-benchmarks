@@ -45,3 +45,9 @@ anything in `bench-results/`.
 You cannot, from the data in this folder alone. That is the point of the archive:
 it is a record of what was claimed, not a reproduction package. Use
 `bench-results/` and `METHODOLOGY.md` for anything you intend to cite.
+
+## Publication note
+
+Local user paths in these logs were replaced with `C:\Users\<user>` before
+publication. That is the only edit ever made to an archived file; no measurement,
+prompt, output, or timing was altered.

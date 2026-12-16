@@ -23,8 +23,12 @@ function Log([string]$m) {
     $line | Tee-Object -FilePath $log -Append | Write-Host
 }
 
-# --- GPU ordinal: prefer the 0.1.73 component (the engine the run configs resolve to) ---
-$deviceExe = "C:\Users\<user>\AppData\Local\Strata\components\engine\0.1.73-windows-x86_64-hip-rdna3\strata-device.exe"
+# --- GPU ordinal: the device lister of the engine the run configs resolve to ---
+# Portable: resolved from LOCALAPPDATA, so no user path is baked into this file.
+$deviceExe = Join-Path $env:LOCALAPPDATA "Strata\components\shapes\q4_lite\engine\0.1.49.1-windows-x86_64-hip-local\strata-device.exe"
+if (-not (Test-Path $deviceExe)) {
+    $deviceExe = Join-Path $env:LOCALAPPDATA "Strata\components\engine\0.1.73-windows-x86_64-hip-rdna3\strata-device.exe"
+}
 $ord = "1"
 if (Test-Path $deviceExe) {
     try {

@@ -1,0 +1,71 @@
+[strata] 2026-12-16 05:11:07 engine started: C:\Users\<user>\AppData\Local\Strata\components\shapes\q4_lite\engine\0.1.49.1-windows-x86_64-hip-local\strata.exe --serve --pack C:\Users\<user>\AppData\Local\Strata\Strata-data\packs\qwen4-35b-a3b-ud-q4_k_xl --native C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\trunk40.gguf --native-dense-gguf C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\trunk40.gguf --ple-gguf C:\Users\<user>\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\85a51187d937d87d799be9a10fa30732ee31432c\UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf --expert-profile C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\expert-profile-40x256.bin --expert-cache auto --prefill 4096 --kv int8 --max-context 131072 --kv-resident 32768 --vram-reserve-mib 1024 --conversation-cache-min-free-mib 7168 --spec 8 --lookup-chain 3 --draft dflash2 --draft-model C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\dflash2-pack\qwen4-35b-a3b-dflash2-q8_0.pack --draft-fallback none --mtp-draft-vocab C:\Users\<user>\AppData\Local\Strata\Strata-data\dflash2\draft_vocab.bin --draft-conf 0.35 --draft-tap block-input --vision
+strata: gfx1100 (one card): 36 tuned switches on by default (STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA RDNA_MMVQ_WAVE COMBINE_CPU EMB_REUSE_ACCOUNT FUSE_CONVAB GDN_CHUNKED GDN_CHUNK_GDV GDN_CONVL2 GDN_HEAD GDN_NOY GDN_PP GR_FUSED GR_INJ_UP GR_RDNA HC_UPMIX HEAD_MIX_MULTI KV_HOST_DMA PA_FAST PF_F16 PF_FUSED PF_GEMM PF_HCDOWN PF_NO_GATED PF_PAD QFUSE QSA_ROWS RDNA_Q6K ROUTE_PUBLISH STAGER_RING TOPK_SPLIT_MIN VERIFY_QDEDUP WAIT_FUSE ADAPT_OVERLAP PREFILL_STREAM_MIN PREFILL_EQUAL
+strata l3 prefetch: off (no l3_pf row in the planner table)
+strata generate: memory guard: limit 31.2 GiB (source: meminfo), current 7.2 GiB, reclaimable cache credited 0.0 GiB; available 24.0 GiB (MemAvailable 24.0 GiB), floor 7168 MiB
+strata generate: PCIe probe: 28.2 GB/s host->device (best of 28.2 28.2 28.2 28.2) -> pcie_frac 0.55 (default 0.55)
+strata generate: pcie_frac 1: a decode-time cache miss is read over PCIe and computed by the GPU's own expert kernel, as a hit (never by the CPU's Q8_K rows); --pcie-frac sets it
+strata generate: native pack: C:\Users\<user>\AppData\Local\Strata\Strata-data\packs\qwen4-35b-a3b-ud-q4_k_xl experts (largest blob 2.30 MB), token embedding Q5_K in mapped host memory (333 MiB, 0.3 s)
+strata generate: 132 MiB of weights loaded from C:\Users\<user>\AppData\Local\Strata\Strata-data\packs\qwen4-35b-a3b-ud-q4_k_xl in 0.4 s (412 canonical tensors skipped: served natively)
+strata generate: 412 native projection matrices, 1768.00 MiB of weights, in 1.7 s
+strata generate: PLE direct read probe: 188183 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: profile C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\expert-profile-40x256.bin: 10240 ranked pairs, built for 10240 slots
+strata generate: KV streaming: 32768 of 131072 cells per QSA layer in VRAM, the K/V in 1.29 GiB of pinned RAM
+strata generate: PLE on, table 160003584 rows of C:\Users\<user>\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\85a51187d937d87d799be9a10fa30732ee31432c\UD-Q4_K_M\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+strata generate: experimental native Q5_K head, 540344320 bytes, in 0.4 s
+strata generate: GPU 0: AMD Radeon RX 7900 XTX (gfx1100)
+strata generate: HIP runtime C:\Users\<user>\AppData\Local\Strata\components\shapes\q4_lite\engine\0.1.49.1-windows-x86_64-hip-local\amdhip64_7.dll
+strata generate: STRATA_ARENA_PIN_GIB=11: the expert arena's pinning is capped
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 514 ms (STRATA_PREFILL_WARM=0 skips)
+strata generate: expert arena read unbuffered (5 of 16 probe reads from the file cache; 3.8 GiB available, 21.5 GiB of files)
+strata generate: expert arena: locked 8210 MiB via working-set minimum + VirtualLock; cudaHostRegister limited to 11 GiB by the engine (multi-GPU under WDDM, or remote experts); 24 slices pinned (10 GiB); large pages refused for 20153630720 B (GetLargePageMinimum=2097152, VirtualAlloc error 1450); using 4 KB pages
+strata generate: loaded 18.77 GiB at 4.77 GiB/s
+strata generate: CPU pool tasks/phase: 24 (automatic), participating threads: 8
+strata generate: CPU pool: 7 workers by default (8 physical cores, 16 logical processors; bounded by every physical core but the host's)
+strata generate: 7 pool workers on logical processors 2,4,6,8,10,12,14, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 2,4,...,14 (7 workers, one per physical core; host on 0)
+strata aux cpus: not available on this system
+strata: Windows budgets 23748 of this card's 24560 MiB for this process; free VRAM is counted within that (STRATA_WDDM_BUDGET=0: off)
+strata generate: expert cache auto: 18.97 GiB free, 1024 MiB reserved (+351 MiB for the draft head) -> 8221 slots
+strata: STRATA_HIP_WMMA: the prompt attention on matrix cores on (gfx1100)
+strata generate: only 595 MiB free once the slots are written (reserve 1024 MiB); shrinking the expert cache
+strata generate: expert cache 9355 slots, 17.14 GiB of VRAM; policy is
+strata generate: WARNING: the expert cache holds 9355 of the model's 10240 experts: the other 885 are computed from RAM on every token that routes to them, and decode can fall far below the published one-card numbers (measured with all 10240 in VRAM, --vram-reserve-mib 512 on a card with no display). This start: --vram-reserve-mib 1024. To get them all: free VRAM on this card (another process or a display on it), a smaller --vram-reserve-mib, or a smaller --max-context without --kv-grow.
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: pre-filled 9355 of 9355 slots from the profile in 2.2 s (8508 MB/s); slot 0 verified
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 7 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.49.1)
+strata generate: token graph hit path: 9355 resident experts, decided on the device
+strata serve: Windows commit: 20.6 GiB left of a 75.2 GiB limit (RAM + page file)
+strata serve: the prompt path borrows 662 CUDA0 cache slots (1.21 GiB)
+strata prefill: stager ring 64 (64 pinned, 0 pageable), 4 threads
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 8 tokens, 69.2 MiB of device buffers
+strata dflash2: 106299-token draft head (220.6 MiB), drafter 762 MiB of VRAM
+strata serve: DFlash2 drafter on (C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\dflash2-pack\qwen4-35b-a3b-dflash2-q8_0.pack, tap block-input, graphs captured in 140 ms), no MTP layer is loaded (--draft-fallback none)
+strata serve: conversation cache off: not enough free RAM to park conversations (--conversation-cache-mib N asks for one anyway)
+strata serve: adaptive overlap signal: host functions (the Windows default, #2188; STRATA_ADAPT_SIGNAL=copy: a stream-ordered copy)
+strata serve: adaptive overlap (STRATA_ADAPT_OVERLAP=0 turns it off): the adaptive tier's copies land while the next window runs (same tokens, a layer waits for its own copies)
+strata serve: 543 MiB of VRAM free with everything loaded
+strata serve: WARNING: only 576 MiB of VRAM free at the start of this request (below 1024 MiB): when the card is this full the driver can page GPU memory to system RAM, decode falls to a few tok/s and a window may never finish (#2065). Add --vram-reserve-mib 1472 to the config's args, or lower --max-context / --batch
+strata verify: capturing the 8-token window (576 MiB of VRAM free)
+strata verify: captured the 8-token window (upload no error, sync no error)
+strata verify: capturing the 2-token window (569 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error)
+strata plan: part 0-42 windows (short read <= 64) 186.6 ms
+strata verify: capturing the 3-token window (569 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error)
+strata plan: part 42-45 windows (short read <= 64) 16.9 ms
+strata verify: capturing the 1-token window (569 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error)
+strata verify: capturing the 4-token window (569 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error)
+strata verify: capturing the 6-token window (569 MiB of VRAM free)
+strata verify: captured the 6-token window (upload no error, sync no error)
+strata verify: capturing the 5-token window (569 MiB of VRAM free)
+strata verify: captured the 5-token window (upload no error, sync no error)
+[strata] 2026-12-16 05:12:07 native ERR verify: layer 15 never rang (unspecified launch failure)

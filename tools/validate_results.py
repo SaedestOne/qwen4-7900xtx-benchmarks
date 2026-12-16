@@ -184,7 +184,9 @@ def pooled(docs: list[tuple[str, dict]]) -> str:
             if not decodes:
                 continue
             d_med = statistics.median(decodes)
-            p_med = statistics.median(prompts) if prompts else None
+            # `short` is an ~80-token prompt: its rate is dominated by per-request
+            # fixed cost, so the runner suppresses it and so does this table.
+            p_med = statistics.median(prompts) if prompts and case != "short" else None
             lines.append(
                 f"| {arm} | {case} | {d_med:.1f} | "
                 f"{min(decodes):.1f}-{max(decodes):.1f} | {len(decodes)} | "

@@ -1,54 +1,152 @@
-# Strata Benchmark Master Archive — RX 7900 XTX / Qwen4-35B-A3B
+# Qwen4-35B-A3B on one RX 7900 XTX — standard-suite benchmarks
 
-**Date:** 2026-12-12 · **Suite:** `standard-v1` (draft.1 protocol) · **Engine:** strata-q4-lite 0.1.49.1-windows-x86_64-hip-local (locally built HIP engine, commit `d0974216`)
-**Hardware:** AMD RX 7900 XTX 24 GiB (gfx1100) · Ryzen 7 7800X3D · 32 GB DDR5 · Samsung 990 PRO NVMe · Windows 11 (10.0.26300), driver 32.0.32029.2010
-**Total:** 20 runs, 440 requests, 0 failed, 0 skipped, all exit codes 0.
+Ten runs of Qwen4-35B-A3B on a single AMD Radeon RX 7900 XTX 24 GiB, recorded with
+the Strata standard benchmark suite (`standard-v1`, protocol
+`strata-qwen38-thinking-v1-draft.1`), across the two serving configurations I
+actually use. Every number below is reproducible from the committed run records
+and is checked by CI.
 
-## Contents
+- **Engine:** `strata-q4-lite` component **0.1.49.1** (prebuilt HIP, gfx1100)
+- **Runner:** `strata bench run` 0.2.29, commit `d0974216`
+- **Arms:** `strataai` (UD-Q4_K_XL, thinking on) and `test` (UD-IQ4_XS)
+- **Runs:** 5 per arm, 2.1–2.3 minutes each, 0 failed requests in the 10 published runs
+- **Date:** 16 December 2026
 
-| Folder | Config | Runs | Notes |
-|---|---|---|---|
-| `01-batch-A-iq4xs-thinking-off/` | UD-IQ4_XS, thinking OFF (max-speed profile) | 9 | Two monitors attached; server PID from ~05:50. Run-01 (`c4741fdb`) carries Q4_K_XL metadata but ran against the IQ4_XS server — mislabeled artifact of a mid-batch fix, kept for honesty (see caveat below). |
-| `02-batch-B-q4kxl-thinking-on/` | UD-Q4_K_XL, thinking ON (effort=high) | 5 | Two monitors; expert cache 9,523/10,240 (93%) + VRAM-free warnings 444–578 MiB. |
-| `03-batch-C-q4kxl-monitor-test/` | UD-Q4_K_XL, thinking ON | 3 | **Second monitor unplugged** + server restart 07:00:32 (PID 20756). Expert cache re-sized with freed VRAM; zero shortfall warnings. |
-| `04-batch-D-iq4xs-monitor-off/` | UD-IQ4_XS, thinking OFF | 3 | One monitor + server restart 07:12:47 (PID 10572). **All 10,240 experts resident in VRAM** — the max-speed condition. |
-| `05-engine-logs/` | Engine log excerpts per run/batch | 11 files | Batch B = cumulative snapshots after each run; C/D = per-run excerpts (VRAM warnings, expert cache, draft acceptance). |
-| `06-console-output/` | Bench CLI console output for batches C & D | 6 files | Per-request lines as printed by `strata bench run`. |
+## Headline numbers
 
-Each run folder contains: `results.json` (machine-readable), `outputs.jsonl` (every request + raw usage/timings), `README.md` (per-run report written by the CLI), `config.json`, `provenance/`.
+Medians over 15 samples per case per arm (3 repetitions × 5 runs), with the observed
+range beside them. `capped` = requests that hit the 512-token output cap while still
+generating, which is the normal outcome for a thinking model here.
 
-## Headline results (pooled per-request medians)
+| Case | Arm | Decode tok/s | Range | Prefill tok/s | TTFT | Capped |
+|---|---|---|---|---|---|---|
+| `short` (~80 tok prompt) | `strataai` UD-Q4_K_XL | **203.4** | 181.3–229.8 | n/a | 0.12 s | 15/15 |
+| `short` | `test` UD-IQ4_XS | **256.9** | 236.3–262.6 | n/a | 0.14 s | 15/15 |
+| `prompt-4k` | `strataai` UD-Q4_K_XL | **185.6** | 158.5–213.5 | 6,078 | 0.69 s | 15/15 |
+| `prompt-4k` | `test` UD-IQ4_XS | **216.5** | 205.6–259.8 | 6,204 | 0.67 s | 15/15 |
+| `prompt-16k` | `strataai` UD-Q4_K_XL | **180.9** | 147.1–220.7 | 6,880 | 2.41 s | 15/15 |
+| `prompt-16k` | `test` UD-IQ4_XS | **231.1** | 202.0–235.7 | 7,012 | 2.34 s | 15/15 |
 
-| Batch | Config | short decode | 4k decode | 16k decode | prefill 4k / 16k | TTFT 16k | sanity |
-|---|---|---|---|---|---|---|---|
-| **A** (n=9) | IQ4_XS, thinking off, 2 monitors | **248.4** | 220.8 | 228.8 | 6,355 / 7,060 | ~2.34 s | 10–11/12 |
-| **B** (n=5) | Q4_K_XL, thinking on, 2 monitors | 227.7 | 208.0 | 188.9 | 6,248 / 6,914 | ~2.39 s | 10–11/12 |
-| **C** (n=3) | Q4_K_XL, thinking on, 1 monitor + reset | 244.5 | 209.1 | 186.6 | 6,314 / 6,983 | ~2.36 s | 10/12 ×3 |
-| **D** (n=3) | IQ4_XS, thinking off, 1 monitor + reset | **249.0** | **219.6** | **231.6** | 6,270 / 7,064 | ~2.34 s | 11/12 ×3 |
+Four requests released at once (server capacity 1): **213.1** tok/s aggregate for
+`strataai`, **237.9** tok/s for `test`, median of 15 rounds each, 0 failed. Each
+request took a median of 6.18 s (`strataai`) / 5.44 s (`test`) to reach the cap.
 
-### What the comparison shows
+Sanity checks, per run: `strataai` 10–11 of 12, `test` 10–11 of 12. The failures are
+`I2` and `R4` — the model wraps required JSON in markdown fences at temperature 1.0.
+That happens in both arms and is a suite quirk, not a config difference.
 
-1. **Thinking-off IQ4_XS is the fastest config everywhere** (batch D): 249 short / 220 4k / 232 16k decode. It beats thinking-on Q4_K_XL by ~8% on short and **+24% at 16k** (232 vs 187).
-2. **Unplugging the second monitor + fresh server reset fixed VRAM pressure for both configs:**
-   - Batch C (Q4_K_XL): zero VRAM-free warnings, no expert-shortfall lines (vs 444–578 MiB warnings in B); short decode +7% (244.5 vs 227.7). The 16k ceiling (~187) did **not** move — that dip is long-context attention cost, not VRAM.
-   - Batch D (IQ4_XS): the smaller trunk (17.50 GiB vs 18.77) let **all 10,240 experts fit in VRAM** with one monitor; 16k decode improved to its best-ever 231.6 and held across all three runs.
-3. **Prefill is config-independent** (~6.3k / ~7.0k tok/s everywhere) — it's compute-bound, not memory-bound.
-4. **Quality is stable** (sanity 10–11/12 in every run; the single failure is I2's strict-JSON fence quirk, present in all 20 runs across all configs).
+## What these numbers are, and what they are not
 
-## Caveats & provenance notes
+**They are** steady-state throughput under a fixed, published protocol: same corpus
+(`sha256 e75eff8b…8407`), same sampling (T 1.0 / top_p 0.95 / top_k 20, thinking on,
+`reasoning_effort: xhigh`), same output caps, same 131072 context, same engine build,
+model files hashed and recorded per run.
 
-- **Run A1 (`c4741fdb`)**: metadata says UD-Q4_K_XL (the mid-batch labeling error we corrected), but timings match the IQ4_XS server. Kept in batch A with this note rather than deleted or re-labeled.
-- **Batch D free VRAM** sits at ~1,003–1,063 MiB — right at the 1,024 MiB reserve line (one benign warning at 1,003 MiB during verify). Stable, but no headroom; if anything else grabs VRAM, expert paging returns.
-- **Draft acceptance** ~44–55% depending on config; lookup-chain drafts rarely hit (1–2 of 194–239 windows).
-- **Concurrency** stage included in every run (4 requests at once, server capacity 1): batch D rounds finished in 8.5–8.9 s vs 9.1–10.4 s on Q4_K_XL.
-- Engine logs for batches A/B predate the per-run excerpt convention; B's cumulative snapshots are in `05-engine-logs/`.
+**They are not:**
 
-## Reproduction
+- **A latency benchmark.** Every performance request hit the 512-token cap while
+  still reasoning, so `total_s` is the time to the cap, not the time to an answer.
+  Only 1 of 15 `strataai` requests and 5 of 15 `test` requests produced any answer
+  token inside the cap.
+- **An A/B of quantisation, or of thinking on/off.** The two arms differ in five
+  things at once: quantisation (Q4_K_XL vs IQ4_XS), the profile's thinking setting,
+  server reasoning effort, `--prefill` (4096 vs 6144), and `--kv-resident`
+  (32768 vs 20480). `test` is 17% faster at 4k and 28% faster at 16k decode; that
+  gap cannot be attributed to any single cause from this data.
+- **Comparable to the December series in `archive/`.** Different instrument,
+  different prompt corpus, no repetition contract. See
+  [`archive/2026-12-12-xtx-qwen4/README.md`](archive/2026-12-12-xtx-qwen4/README.md).
+- **A claim that Strata beats anything.** There is no naive-setup baseline here.
 
-```powershell
-strata bench run --url http://127.0.0.1:8080 --suite standard-v1 --track custom \
-  --track-notes "<config description>" --quantization "<QUANT>" --model-revision "<REV>" \
-  --custom-pack "<pack description>" --background "<system state>" --optional-concurrency
+One thing worth flagging: the December series' best case (UD-IQ4_XS, *thinking off*,
+ad-hoc harness) reported 248.4 decode / 6,342 prefill tok/s. Under the standard
+protocol the same IQ4_XS model at *thinking on* reaches 231.1 / 7,012. Decode is
+lower and prefill is higher, which is what a harder, capped, fully-published protocol
+should do to a convenience benchmark — but the two series are not directly
+comparable and this repository does not put them in the same table.
+
+## Is the `test` profile really running thinking-on?
+
+Yes, and it was checked rather than assumed. `test`'s serving profile declares
+thinking off and effort off; the protocol's request body overrides both. The
+evidence is in the run records: in all five `test` runs, every `prompt-4k`
+performance request ended with `finish_reason: "length"`, an empty `final_answer`,
+~2,000 characters of reasoning, and no first-answer time. A profile with thinking
+genuinely off would have answered immediately.
+
+Consequence: there is **no** published number here for `test` in its everyday
+max-speed state. If you want that, it needs its own labelled run, and it is not part
+of this batch.
+
+## Conditions
+
+- Display moved to the CPU's integrated GPU (Raphael `gfx1036`), so the XTX carries
+  no scanout. Verified with `dxdiag` before the batch: XTX `Current Mode: Unknown`,
+  iGPU `2560x1440 @ 144Hz`.
+- Windows power plan High performance, OneDrive paused, Radeon Software UI closed,
+  no Steam/Discord/browser/OBS running.
+- One display attached. The December series' second-monitor claim is **not**
+  retested here and is not repeated.
+- Full detail, including metric definitions and every limitation:
+  [`METHODOLOGY.md`](METHODOLOGY.md).
+
+## Failures, published rather than hidden
+
+Two runs did not produce usable numbers and are kept in
+[`bench-results/_failures/`](bench-results/_failures/):
+
+| Run | What happened |
+|---|---|
+| `vram-load-e96df3b8` | `strataai` failed to load with the display still on the XTX: 543 MiB free, then `layer 15 never rang`. Moving the display to the iGPU fixed it. |
+| `nan-iq4xs-b4ae3449` | UD-IQ4_XS returned a non-finite output on every long prompt (14 of 21 requests failed, issue #879). The engine caught it and recovered; the next four runs were clean. |
+
+The second one is the single most decision-relevant file here if you are choosing a
+quantisation for long prompts at temperature 1.0.
+
+## Repository layout
+
+```
+bench-results/<date>-standard-rx-7900-xtx-<runid>/   one directory per run
+  results.json    the whole record: protocol, hardware, model hashes, every request
+  outputs.jsonl   every prompt and its output
+  engine.log      engine stdout including VRAM headroom and cache hit rates
+  config.json     the serving config in force
+  provenance/     chat template, corpus build, corpus manifest
+bench-results/_failures/   runs that failed, documented
+bench-results/_logs/       sanitised harness console captures
+archive/                   the December series, quarantined
+tools/validate_results.py  recomputes every published median; CI gate
+tools/run-bench.ps1        the harness used here
+METHODOLOGY.md             instrument, workload, metric definitions, limitations
+AI-ACCESS.md               how another agent should read or extend this
 ```
 
-Run from `C:\Projects\MyApp` (results land in `<cwd>/bench-results/`). ~90–120 s per run; 15 s pause between runs. First run after a server restart is partly cold — warm-up included in batches C/D by design.
+## Verify it yourself
+
+```powershell
+python tools\validate_results.py --root bench-results
+```
+
+This recomputes each summary median from the per-request records in the same
+`results.json` and exits non-zero if the report and the data disagree. CI runs the
+same check on every push, plus a relative-link check.
+
+## Reproduce
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\run-bench.ps1 `
+  -ConfigPath <your run config>.json -Label <arm> -Runs 5 `
+  -Notes "<engine; quant; thinking; settings; display>" `
+  -Quant <quant> -Revision <hf revision> -CustomPack "<pack description>"
+```
+
+Each run starts a cold engine and re-hashes all six model files, so the numbers do
+not depend on anything left warm from a previous run.
+
+## Licence and citation
+
+Measurements: CC BY 4.0 ([`LICENSE-DATA`](LICENSE-DATA)). Tooling: MIT
+([`LICENSE`](LICENSE)). Citation metadata: [`CITATION.cff`](CITATION.cff).
+
+Not affiliated with AMD or with the Strata project. This is one user's
+measurements on one card, published so they can be checked.

@@ -1,6 +1,8 @@
 # Benchmark data is archived byte-for-byte. Line-ending normalisation would change
 # file hashes and make an archived run differ from the bytes it recorded, so all
-# data files are marked binary for git's purposes.
+# data files are marked binary for git's purposes. The only edit made to any
+# archived file is the redaction of local user paths (C:\Users\<user>) before
+# publication.
 
 * -text
 

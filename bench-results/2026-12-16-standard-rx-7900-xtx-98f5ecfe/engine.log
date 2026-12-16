@@ -1,0 +1,333 @@
+[strata] 2026-12-16 05:34:16 engine started: C:\Users\<user>\AppData\Local\Strata\components\shapes\q4_lite\engine\0.1.49.1-windows-x86_64-hip-local\strata.exe --serve --pack C:\Users\<user>\AppData\Local\Strata\Strata-data\packs\qwen4-35b-a3b-ud-iq4_xs --native C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-IQ4_XS\trunk40.gguf --native-dense-gguf C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-IQ4_XS\trunk40.gguf --ple-gguf C:\Users\<user>\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\3260a77d6f04ad2a5b227b1915b6a1d148140fad\UD-IQ4_XS\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf --expert-profile C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-IQ4_XS\expert-profile-40x256.bin --expert-cache auto --kv int8 --conversation-cache-min-free-mib 2048 --vram-reserve-mib 1024 --kv-resident 20480 --max-context 131072 --prefill 6144 --spec 8 --lookup-chain 3 --host-core last --prompt-cache-spread --draft dflash2 --draft-model C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-IQ4_XS\dflash2-pack\qwen4-35b-a3b-dflash2-q8_0.pack --draft-fallback none --mtp-draft-vocab C:\Users\<user>\AppData\Local\Strata\Strata-data\dflash2\draft_vocab.bin --draft-conf 0.35
+strata: gfx1100 (one card): 36 tuned switches on by default (STRATA_GFX1100_DEFAULTS=0 turns them off; a switch you set is kept): HIP_WMMA SELECT_WMMA RDNA_MMVQ_WAVE COMBINE_CPU EMB_REUSE_ACCOUNT FUSE_CONVAB GDN_CHUNKED GDN_CHUNK_GDV GDN_CONVL2 GDN_HEAD GDN_NOY GDN_PP GR_FUSED GR_INJ_UP GR_RDNA HC_UPMIX HEAD_MIX_MULTI KV_HOST_DMA PA_FAST PF_F16 PF_FUSED PF_GEMM PF_HCDOWN PF_NO_GATED PF_PAD QFUSE QSA_ROWS RDNA_Q6K ROUTE_PUBLISH STAGER_RING TOPK_SPLIT_MIN VERIFY_QDEDUP WAIT_FUSE ADAPT_OVERLAP PREFILL_STREAM_MIN PREFILL_EQUAL
+strata l3 prefetch: off (no l3_pf row in the planner table)
+strata generate: memory guard: limit 31.2 GiB (source: meminfo), current 5.2 GiB, reclaimable cache credited 0.0 GiB; available 26.0 GiB (MemAvailable 26.0 GiB), floor 2048 MiB
+strata generate: PCIe probe: 28.3 GB/s host->device (best of 28.3 27.6 28.2 27.5) -> pcie_frac 0.55 (default 0.55)
+strata generate: pcie_frac 1: a decode-time cache miss is read over PCIe and computed by the GPU's own expert kernel, as a hit (never by the CPU's Q8_K rows); --pcie-frac sets it
+strata generate: native pack: C:\Users\<user>\AppData\Local\Strata\Strata-data\packs\qwen4-35b-a3b-ud-iq4_xs experts (largest blob 1.84 MB), token embedding Q5_K in mapped host memory (333 MiB, 0.2 s)
+strata generate: 132 MiB of weights loaded from C:\Users\<user>\AppData\Local\Strata\Strata-data\packs\qwen4-35b-a3b-ud-iq4_xs in 0.1 s (412 canonical tensors skipped: served natively)
+strata generate: 412 native projection matrices, 1498.00 MiB of weights, in 1.9 s
+strata generate: PLE direct read probe: 225497 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: profile C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-IQ4_XS\expert-profile-40x256.bin: 10240 ranked pairs, built for 10240 slots
+strata generate: KV streaming: 20480 of 131072 cells per QSA layer in VRAM, the K/V in 1.29 GiB of pinned RAM
+strata generate: PLE on, table 160003584 rows of C:\Users\<user>\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\3260a77d6f04ad2a5b227b1915b6a1d148140fad\UD-IQ4_XS\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
+strata generate: experimental native Q5_K head, 417177600 bytes, in 0.2 s
+strata generate: GPU 0: AMD Radeon RX 7900 XTX (gfx1100)
+strata generate: HIP runtime C:\Users\<user>\AppData\Local\Strata\components\shapes\q4_lite\engine\0.1.49.1-windows-x86_64-hip-local\amdhip64_7.dll
+strata generate: STRATA_ARENA_PIN_GIB=11: the expert arena's pinning is capped
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 611 ms (STRATA_PREFILL_WARM=0 skips)
+strata generate: expert arena read unbuffered (5 of 16 probe reads from the file cache; 6.4 GiB available, 19.8 GiB of files)
+strata generate: expert arena: locked 6721 MiB via working-set minimum + VirtualLock; cudaHostRegister limited to 11 GiB by the engine (multi-GPU under WDDM, or remote experts); 25 slices pinned (10 GiB); large pages refused for 18792579072 B (GetLargePageMinimum=2097152, VirtualAlloc error 1450); using 4 KB pages
+strata generate: loaded 17.50 GiB at 4.65 GiB/s
+strata generate: CPU pool tasks/phase: 24 (automatic), participating threads: 8
+strata generate: CPU pool: 7 workers by default (8 physical cores, 16 logical processors; bounded by every physical core but the host's)
+strata generate: 7 pool workers on logical processors 0,2,4,6,8,10,12, the host thread on 14 (draining too) (--host-core last)
+strata generate: CPU workers on logical processors 0,2,...,12 (7 workers, one per physical core; host on 14)
+strata aux cpus: not available on this system
+strata: Windows budgets 23748 of this card's 24560 MiB for this process; free VRAM is counted within that (STRATA_WDDM_BUDGET=0: off)
+strata generate: expert cache auto: 19.47 GiB free, 1024 MiB reserved (+301 MiB for the draft head) -> 10240 slots
+strata: STRATA_HIP_WMMA: the prompt attention on matrix cores on (gfx1100)
+strata generate: expert cache 10240 slots, 17.50 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: pre-filled 10240 of 10240 slots from the profile in 2.7 s (6886 MB/s); slot 0 verified
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 7 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.49.1)
+strata generate: token graph hit path: 10240 resident experts, decided on the device
+strata serve: Windows commit: 20.7 GiB left of a 75.2 GiB limit (RAM + page file)
+strata serve: every expert is in the GPU cache (10240 of 10240): the CPU prefill share has nothing to take, so it is not armed by default (STRATA_PREFILL_CPU_SHARE=auto forces it)
+strata serve: the prompt path borrows 894 CUDA0 cache slots (1.53 GiB)
+strata prefill: stager ring 64 (64 pinned, 0 pageable), 4 threads
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 8 tokens, 62.1 MiB of device buffers (100% VRAM resident: zero-doorbell graph)
+strata dflash2: 106299-token draft head (170.3 MiB), drafter 712 MiB of VRAM
+strata serve: DFlash2 drafter on (C:\Users\<user>\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\prepared\UD-IQ4_XS\dflash2-pack\qwen4-35b-a3b-dflash2-q8_0.pack, tap output, graphs captured in 86 ms), no MTP layer is loaded (--draft-fallback none)
+strata serve: conversation cache sized from the free RAM: 1536 MiB for up to 4 parked conversations, so an agent's next turn reuses its prompt (--conversation-cache-mib N sets it, 0 turns it off)
+strata serve: STRATA_ADAPT_OVERLAP=1 is off: the adaptive tier is off
+strata serve: 930 MiB of VRAM free with everything loaded
+strata serve: WARNING: only 958 MiB of VRAM free at the start of this request (below 1024 MiB): when the card is this full the driver can page GPU memory to system RAM, decode falls to a few tok/s and a window may never finish (#2065). Add --vram-reserve-mib 1152 to the config's args, or lower --max-context / --batch
+strata verify: capturing the 8-token window (915 MiB of VRAM free)
+strata verify: captured the 8-token window (upload no error, sync no error)
+strata verify: capturing the 2-token window (911 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error)
+strata plan: part 0-42 windows (short read <= 64) 123.0 ms
+strata verify: capturing the 3-token window (911 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error)
+strata plan: part 42-45 windows (short read <= 64) 9.4 ms
+strata verify: capturing the 1-token window (911 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error)
+strata verify: capturing the 4-token window (930 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error)
+strata verify: capturing the 5-token window (930 MiB of VRAM free)
+strata verify: captured the 5-token window (upload no error, sync no error)
+strata verify: capturing the 6-token window (911 MiB of VRAM free)
+strata verify: captured the 6-token window (upload no error, sync no error)
+strata verify: capturing the 7-token window (911 MiB of VRAM free)
+strata verify: captured the 7-token window (upload no error, sync no error)
+strata serve: prompt 46 tokens = 0 reused + 46 read in 142 ms (322.9 tok/s), 128 generated in 536 ms (238.7 tok/s), drafts accepted 69 of 137, 1 checkpoints
+strata serve: KV streaming: 99.25% of 58410 block reads hit VRAM, 1.8 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 8 of 10 drafts accepted
+strata serve: lookup chain: 1 of 59 windows, 1 of 1 chained drafts accepted
+strata serve: conversation cache: parked 173 tokens in 7.4 ms; parked=1 bytes=134446500 evictions=0 snapshot_bytes=134446500 reused_kv_bytes=0
+strata plan: part 0-44 windows (short read <= 64) 71.9 ms
+strata plan: part 44-47 windows (short read <= 64) 8.1 ms
+strata serve: prompt 48 tokens = 0 reused + 48 read in 108 ms (444.5 tok/s), 512 generated in 1993 ms (256.9 tok/s), drafts accepted 313 of 648, 1 checkpoints
+strata serve: KV streaming: 99.78% of 629420 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 17 windows, 9 of 45 drafts accepted
+strata serve: lookup chain: 12 of 201 windows, 1 of 20 chained drafts accepted
+strata serve: conversation cache: parked 561 tokens in 10.3 ms; parked=2 bytes=273488480 evictions=0 snapshot_bytes=139041980 reused_kv_bytes=0
+strata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)
+strata select: prompt scorer arm = wmma (gfx12, opt-in)
+strata: the prompt attention takes query pairs (two queries' 8 heads in one 16-row tile over the union of their cells) for calls of 512 queries and more (STRATA_PA_PAIR=0: off)
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4060 single (lend single want 4096 head 0 chunk 0) ran single | lent 681@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4060 | staged< 1 walk<= 2048 | 577.9 ms
+strata plan: part 4060-4063 windows (short read <= 64) 9.0 ms
+strata plan: heads - | before the first token: 681 rows in 74.2 ms (refill)
+strata serve: prompt 4064 tokens = 0 reused + 4064 read in 677 ms (6006.5 tok/s), 512 generated in 2305 ms (222.1 tok/s), drafts accepted 265 of 571, 1 checkpoints
+strata serve: KV streaming: 99.73% of 4215840 block reads hit VRAM, 45.6 MiB read from RAM
+strata serve: suffix drafts: 14 windows, 20 of 55 drafts accepted
+strata serve: lookup chain: 4 of 247 windows, 2 of 5 chained drafts accepted
+strata serve: conversation cache: parked 4575 tokens in 34.8 ms; parked=3 bytes=460064660 evictions=0 snapshot_bytes=186576180 reused_kv_bytes=0
+strata KV prefetch: 20 layer prefixes, single existing staging pool
+strata plan: part 0-16354 single (lend single want 5632 head 0 chunk 0) ran single | lent 840@5632 | kernels: chunks 3 stream_all 3 staged 0 walk 0 helped 0 ring 96/-1 first 5632 | staged< 1 walk<= 2048 | 2194.1 ms
+strata plan: part 16354-16357 windows (short read <= 64) 9.6 ms
+strata plan: heads - | before the first token: 840 rows in 91.1 ms (refill)
+strata serve: prompt 16358 tokens = 0 reused + 16358 read in 2334 ms (7007.9 tok/s), 512 generated in 2442 ms (209.6 tok/s), drafts accepted 246 of 531, 1 checkpoints
+strata serve: KV streaming: 99.22% of 4113020 block reads hit VRAM, 129.7 MiB read from RAM
+strata serve: suffix drafts: 10 windows, 21 of 36 drafts accepted
+strata serve: lookup chain: 5 of 267 windows, 2 of 8 chained drafts accepted
+strata serve: conversation cache: parked 16870 tokens in 89.6 ms; parked=4 bytes=792323836 evictions=0 snapshot_bytes=332259176 reused_kv_bytes=0
+strata plan: part 0-44 windows (short read <= 64) 74.1 ms
+strata plan: part 44-47 windows (short read <= 64) 7.4 ms
+strata serve: prompt 48 tokens = 0 reused + 48 read in 175 ms (273.6 tok/s), 512 generated in 2088 ms (245.2 tok/s), drafts accepted 297 of 635, 1 checkpoints
+strata serve: KV streaming: 99.78% of 643640 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 5 of 11 drafts accepted
+strata serve: lookup chain: 5 of 216 windows, 1 of 5 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 6.8 ms; parked=4 bytes=796877072 evictions=1 snapshot_bytes=138999736 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4060 single (lend single want 4096 head 0 chunk 0) ran single | lent 681@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4060 | staged< 1 walk<= 2048 | 541.1 ms
+strata plan: part 4060-4063 windows (short read <= 64) 9.0 ms
+strata plan: heads - | before the first token: 681 rows in 73.3 ms (refill)
+strata serve: prompt 4064 tokens = 0 reused + 4064 read in 641 ms (6343.5 tok/s), 512 generated in 2411 ms (212.3 tok/s), drafts accepted 249 of 553, 1 checkpoints
+strata serve: KV streaming: 99.73% of 4205580 block reads hit VRAM, 45.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 13 of 27 drafts accepted
+strata serve: lookup chain: 3 of 263 windows, 1 of 3 chained drafts accepted
+strata serve: conversation cache: parked 4575 tokens in 15.0 ms; parked=4 bytes=844411272 evictions=2 snapshot_bytes=186576180 reused_kv_bytes=0
+strata KV prefetch: 20 layer prefixes, single existing staging pool
+strata plan: part 0-16354 single (lend single want 5632 head 0 chunk 0) ran single | lent 840@5632 | kernels: chunks 3 stream_all 3 staged 0 walk 0 helped 0 ring 96/-1 first 5632 | staged< 1 walk<= 2048 | 2191.4 ms
+strata plan: part 16354-16357 windows (short read <= 64) 9.4 ms
+strata plan: heads - | before the first token: 840 rows in 91.6 ms (refill)
+strata serve: prompt 16358 tokens = 0 reused + 16358 read in 2318 ms (7058.3 tok/s), 512 generated in 2458 ms (208.3 tok/s), drafts accepted 251 of 591, 1 checkpoints
+strata serve: KV streaming: 99.24% of 4390490 block reads hit VRAM, 134.4 MiB read from RAM
+strata serve: suffix drafts: 13 windows, 8 of 32 drafts accepted
+strata serve: lookup chain: 6 of 261 windows, 0 of 8 chained drafts accepted
+strata serve: conversation cache: parked 16869 tokens in 39.2 ms; parked=4 bytes=990094264 evictions=3 snapshot_bytes=332259172 reused_kv_bytes=0
+strata plan: part 0-44 windows (short read <= 64) 74.4 ms
+strata plan: part 44-47 windows (short read <= 64) 7.7 ms
+strata serve: prompt 48 tokens = 0 reused + 48 read in 134 ms (359.5 tok/s), 512 generated in 1950 ms (262.5 tok/s), drafts accepted 311 of 597, 1 checkpoints
+strata serve: KV streaming: 99.77% of 603360 block reads hit VRAM, 5.6 MiB read from RAM
+strata serve: suffix drafts: 5 windows, 4 of 10 drafts accepted
+strata serve: lookup chain: 5 of 201 windows, 0 of 6 chained drafts accepted
+strata serve: conversation cache: parked 559 tokens in 6.9 ms; parked=4 bytes=796829700 evictions=4 snapshot_bytes=138994612 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4060 single (lend single want 4096 head 0 chunk 0) ran single | lent 681@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4060 | staged< 1 walk<= 2048 | 544.3 ms
+strata plan: part 4060-4063 windows (short read <= 64) 9.2 ms
+strata plan: heads - | before the first token: 681 rows in 76.9 ms (refill)
+strata serve: prompt 4064 tokens = 0 reused + 4064 read in 655 ms (6203.3 tok/s), 512 generated in 2343 ms (218.5 tok/s), drafts accepted 265 of 602, 1 checkpoints
+strata serve: KV streaming: 99.74% of 4375010 block reads hit VRAM, 45.8 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 9 of 23 drafts accepted
+strata serve: lookup chain: 2 of 247 windows, 1 of 2 chained drafts accepted
+strata serve: conversation cache: parked 4575 tokens in 16.5 ms; parked=4 bytes=844406144 evictions=5 snapshot_bytes=186576180 reused_kv_bytes=0
+strata KV prefetch: 20 layer prefixes, single existing staging pool
+strata plan: part 0-16354 single (lend single want 5632 head 0 chunk 0) ran single | lent 840@5632 | kernels: chunks 3 stream_all 3 staged 0 walk 0 helped 0 ring 96/-1 first 5632 | staged< 1 walk<= 2048 | 2198.7 ms
+strata plan: part 16354-16357 windows (short read <= 64) 9.4 ms
+strata plan: heads - | before the first token: 840 rows in 92.8 ms (refill)
+strata serve: prompt 16358 tokens = 0 reused + 16358 read in 2328 ms (7028.0 tok/s), 512 generated in 2210 ms (231.6 tok/s), drafts accepted 288 of 603, 1 checkpoints
+strata serve: KV streaming: 99.19% of 4261970 block reads hit VRAM, 139.0 MiB read from RAM
+strata serve: suffix drafts: 15 windows, 31 of 46 drafts accepted
+strata serve: lookup chain: 2 of 224 windows, 1 of 2 chained drafts accepted
+strata serve: conversation cache: parked 16869 tokens in 40.7 ms; parked=4 bytes=990089136 evictions=6 snapshot_bytes=332259172 reused_kv_bytes=0
+strata plan: part 0-49 windows (short read <= 64) 84.4 ms
+strata plan: part 49-52 windows (short read <= 64) 7.4 ms
+strata serve: prompt 53 tokens = 0 reused + 53 read in 146 ms (364.0 tok/s), 40 generated in 148 ms (270.2 tok/s), drafts accepted 27 of 49, 1 checkpoints
+strata serve: KV streaming: 98.48% of 15760 block reads hit VRAM, 1.0 MiB read from RAM
+strata serve: lookup chain: 1 of 15 windows, 0 of 1 chained drafts accepted
+strata serve: conversation cache: parked 94 tokens in 6.4 ms; parked=4 bytes=791328976 evictions=7 snapshot_bytes=133499012 reused_kv_bytes=0
+strata plan: part 0-57 windows (short read <= 64) 97.3 ms
+strata plan: part 57-60 windows (short read <= 64) 7.5 ms
+strata serve: prompt 61 tokens = 0 reused + 61 read in 128 ms (476.1 tok/s), 62 generated in 191 ms (323.8 tok/s), drafts accepted 48 of 86, 1 checkpoints
+strata serve: KV streaming: 98.89% of 28800 block reads hit VRAM, 1.3 MiB read from RAM
+strata serve: lookup chain: 0 of 16 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 124 tokens in 7.3 ms; parked=4 bytes=786170168 evictions=8 snapshot_bytes=133835804 reused_kv_bytes=0
+strata plan: part 0-52 windows (short read <= 64) 90.1 ms
+strata plan: part 52-55 windows (short read <= 64) 7.6 ms
+strata serve: prompt 56 tokens = 0 reused + 56 read in 114 ms (492.3 tok/s), 84 generated in 366 ms (229.6 tok/s), drafts accepted 44 of 91, 1 checkpoints
+strata serve: KV streaming: 99.02% of 36670 block reads hit VRAM, 1.5 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 8 of 13 drafts accepted
+strata serve: lookup chain: 0 of 41 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 140 tokens in 8.1 ms; parked=4 bytes=733619276 evictions=9 snapshot_bytes=134025288 reused_kv_bytes=0
+strata plan: part 0-38 windows (short read <= 64) 65.0 ms
+strata plan: part 38-41 windows (short read <= 64) 7.4 ms
+strata serve: prompt 42 tokens = 0 reused + 42 read in 90 ms (468.9 tok/s), 47 generated in 250 ms (188.1 tok/s), drafts accepted 22 of 71, 1 checkpoints
+strata serve: KV streaming: 98.79% of 19000 block reads hit VRAM, 0.9 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 4 of 6 drafts accepted
+strata serve: lookup chain: 0 of 27 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 90 tokens in 6.6 ms; parked=4 bytes=534811696 evictions=10 snapshot_bytes=133451592 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4056 single (lend single want 4096 head 0 chunk 0) ran single | lent 681@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4056 | staged< 1 walk<= 2048 | 542.3 ms
+strata plan: part 4056-4059 windows (short read <= 64) 9.2 ms
+strata plan: heads - | before the first token: 681 rows in 76.8 ms (refill)
+strata serve: prompt 4060 tokens = 0 reused + 4060 read in 650 ms (6248.2 tok/s), 26 generated in 159 ms (163.4 tok/s), drafts accepted 12 of 52, 1 checkpoints
+strata serve: KV streaming: 97.37% of 359460 block reads hit VRAM, 38.0 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 5 drafts accepted
+strata serve: lookup chain: 0 of 15 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 4086 tokens in 14.7 ms; parked=4 bytes=582108972 evictions=11 snapshot_bytes=180796288 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4056 single (lend single want 4096 head 0 chunk 0) ran single | lent 681@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4056 | staged< 1 walk<= 2048 | 541.9 ms
+strata plan: part 4056-4059 windows (short read <= 64) 9.1 ms
+strata plan: heads - | before the first token: 681 rows in 75.1 ms (refill)
+strata serve: prompt 4060 tokens = 0 reused + 4060 read in 650 ms (6250.2 tok/s), 33 generated in 181 ms (182.5 tok/s), drafts accepted 17 of 52, 1 checkpoints
+strata serve: KV streaming: 97.44% of 374850 block reads hit VRAM, 38.6 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 9 of 13 drafts accepted
+strata serve: lookup chain: 0 of 18 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 4094 tokens in 14.5 ms; parked=4 bytes=629164208 evictions=12 snapshot_bytes=180891040 reused_kv_bytes=0
+strata KV prefetch: 20 layer prefixes, single existing staging pool
+strata plan: part 0-16349 single (lend single want 5632 head 0 chunk 0) ran single | lent 840@5632 | kernels: chunks 3 stream_all 3 staged 0 walk 0 helped 0 ring 96/-1 first 5632 | staged< 1 walk<= 2048 | 2200.3 ms
+strata plan: part 16349-16352 windows (short read <= 64) 9.8 ms
+strata plan: heads - | before the first token: 840 rows in 93.3 ms (refill)
+strata serve: prompt 16353 tokens = 0 reused + 16353 read in 2327 ms (7028.4 tok/s), 19 generated in 85 ms (223.4 tok/s), drafts accepted 13 of 25, 1 checkpoints
+strata serve: KV streaming: 91.06% of 184860 block reads hit VRAM, 66.6 MiB read from RAM
+strata serve: lookup chain: 0 of 8 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 16373 tokens in 39.1 ms; parked=4 bytes=821523448 evictions=13 snapshot_bytes=326384528 reused_kv_bytes=0
+strata KV prefetch: 20 layer prefixes, single existing staging pool
+strata plan: part 0-16357 single (lend single want 5632 head 0 chunk 0) ran single | lent 840@5632 | kernels: chunks 3 stream_all 3 staged 0 walk 0 helped 0 ring 96/-1 first 5632 | staged< 1 walk<= 2048 | 2198.9 ms
+strata plan: part 16357-16360 windows (short read <= 64) 9.7 ms
+strata plan: heads - | before the first token: 840 rows in 91.4 ms (refill)
+strata serve: prompt 16361 tokens = 0 reused + 16361 read in 2346 ms (6972.5 tok/s), 353 generated in 1535 ms (230.0 tok/s), drafts accepted 209 of 475, 1 checkpoints
+strata serve: KV streaming: 99.05% of 3199110 block reads hit VRAM, 121.8 MiB read from RAM
+strata serve: suffix drafts: 18 windows, 16 of 63 drafts accepted
+strata serve: lookup chain: 2 of 145 windows, 1 of 2 chained drafts accepted
+strata serve: conversation cache: parked 16714 tokens in 40.3 ms; parked=4 bytes=1018483380 evictions=14 snapshot_bytes=330411524 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-191 single (lend single want 256 head 0 chunk 0) ran single | lent 307@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 191 | staged< 1 walk<= 2048 | 93.8 ms
+strata plan: part 191-194 windows (short read <= 64) 7.5 ms
+strata plan: heads - | before the first token: 307 rows in 32.7 ms (refill)
+strata serve: prompt 195 tokens = 0 reused + 195 read in 182 ms (1071.7 tok/s), 53 generated in 176 ms (301.2 tok/s), drafts accepted 39 of 68, 1 checkpoints
+strata serve: KV streaming: 98.69% of 48260 block reads hit VRAM, 2.5 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 2 of 3 drafts accepted
+strata serve: lookup chain: 0 of 16 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 249 tokens in 7.4 ms; parked=4 bytes=973034332 evictions=15 snapshot_bytes=135347240 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-201 single (lend single want 256 head 0 chunk 0) ran single | lent 307@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 201 | staged< 1 walk<= 2048 | 91.7 ms
+strata plan: part 201-204 windows (short read <= 64) 7.7 ms
+strata plan: heads - | before the first token: 307 rows in 34.2 ms (refill)
+strata serve: prompt 205 tokens = 0 reused + 205 read in 149 ms (1371.8 tok/s), 81 generated in 328 ms (247.3 tok/s), drafts accepted 49 of 98, 1 checkpoints
+strata serve: KV streaming: 99.14% of 84070 block reads hit VRAM, 2.9 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 4 of 8 drafts accepted
+strata serve: lookup chain: 1 of 34 windows, 1 of 1 chained drafts accepted
+strata serve: conversation cache: parked 287 tokens in 7.7 ms; parked=4 bytes=927916964 evictions=16 snapshot_bytes=135773672 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-218 single (lend single want 256 head 0 chunk 0) ran single | lent 307@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 218 | staged< 1 walk<= 2048 | 94.1 ms
+strata plan: part 218-221 windows (short read <= 64) 7.8 ms
+strata plan: heads - | before the first token: 307 rows in 35.5 ms (refill)
+strata serve: prompt 222 tokens = 0 reused + 222 read in 154 ms (1438.7 tok/s), 68 generated in 301 ms (225.6 tok/s), drafts accepted 42 of 110, 1 checkpoints
+strata serve: KV streaming: 99.19% of 91520 block reads hit VRAM, 3.0 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 3 drafts accepted
+strata serve: lookup chain: 0 of 28 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 291 tokens in 6.7 ms; parked=4 bytes=737353552 evictions=17 snapshot_bytes=135821116 reused_kv_bytes=0
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-205 single (lend single want 256 head 0 chunk 0) ran single | lent 307@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 205 | staged< 1 walk<= 2048 | 91.6 ms
+strata plan: part 205-208 windows (short read <= 64) 7.9 ms
+strata plan: heads - | before the first token: 307 rows in 36.1 ms (refill)
+strata serve: prompt 209 tokens = 0 reused + 209 read in 154 ms (1359.3 tok/s), 64 generated in 232 ms (275.6 tok/s), drafts accepted 44 of 82, 1 checkpoints
+strata serve: KV streaming: 98.94% of 65090 block reads hit VRAM, 2.8 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 5 of 6 drafts accepted
+strata serve: lookup chain: 0 of 22 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 274 tokens in 7.6 ms; parked=4 bytes=542573584 evictions=18 snapshot_bytes=135631556 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 77.8 ms
+strata plan: part 45-48 windows (short read <= 64) 7.4 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 104 ms (470.8 tok/s), 512 generated in 2282 ms (224.4 tok/s), drafts accepted 254 of 566, 1 checkpoints
+strata serve: KV streaming: 99.78% of 649250 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 4 of 17 drafts accepted
+strata serve: lookup chain: 4 of 258 windows, 0 of 4 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 7.2 ms; parked=4 bytes=546226084 evictions=19 snapshot_bytes=138999740 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.8 ms
+strata plan: part 45-48 windows (short read <= 64) 7.6 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 96 ms (512.6 tok/s), 512 generated in 2072 ms (247.1 tok/s), drafts accepted 300 of 649, 1 checkpoints
+strata serve: KV streaming: 99.78% of 654500 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 7 windows, 6 of 19 drafts accepted
+strata serve: lookup chain: 2 of 212 windows, 1 of 2 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 7.6 ms; parked=4 bytes=549452152 evictions=20 snapshot_bytes=138999740 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.8 ms
+strata plan: part 45-48 windows (short read <= 64) 7.4 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 95 ms (516.7 tok/s), 512 generated in 1946 ms (263.1 tok/s), drafts accepted 319 of 651, 1 checkpoints
+strata serve: KV streaming: 99.79% of 675560 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 4 of 14 drafts accepted
+strata serve: lookup chain: 4 of 193 windows, 2 of 4 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 6.6 ms; parked=4 bytes=552630776 evictions=21 snapshot_bytes=138999740 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.9 ms
+strata plan: part 45-48 windows (short read <= 64) 7.6 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (521.0 tok/s), 512 generated in 2187 ms (234.2 tok/s), drafts accepted 274 of 587, 1 checkpoints
+strata serve: KV streaming: 99.78% of 635680 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 1 of 6 drafts accepted
+strata serve: lookup chain: 2 of 239 windows, 0 of 2 chained drafts accepted
+strata serve: conversation cache: parked 561 tokens in 8.4 ms; parked=4 bytes=556041204 evictions=22 snapshot_bytes=139041984 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 78.7 ms
+strata plan: part 45-48 windows (short read <= 64) 7.4 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 102 ms (480.1 tok/s), 512 generated in 1996 ms (256.5 tok/s), drafts accepted 307 of 624, 1 checkpoints
+strata serve: KV streaming: 99.77% of 612280 block reads hit VRAM, 5.6 MiB read from RAM
+strata serve: suffix drafts: 3 windows, 2 of 7 drafts accepted
+strata serve: lookup chain: 2 of 205 windows, 2 of 3 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 6.9 ms; parked=4 bytes=556041204 evictions=23 snapshot_bytes=138999740 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 73.0 ms
+strata plan: part 45-48 windows (short read <= 64) 7.3 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (520.3 tok/s), 512 generated in 1994 ms (256.8 tok/s), drafts accepted 313 of 631, 1 checkpoints
+strata serve: KV streaming: 99.78% of 644500 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 2 of 5 drafts accepted
+strata serve: lookup chain: 4 of 202 windows, 3 of 7 chained drafts accepted
+strata serve: conversation cache: parked 563 tokens in 6.6 ms; parked=4 bytes=556083456 evictions=24 snapshot_bytes=139041992 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.5 ms
+strata plan: part 45-48 windows (short read <= 64) 7.6 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (521.9 tok/s), 512 generated in 2082 ms (245.9 tok/s), drafts accepted 296 of 621, 1 checkpoints
+strata serve: KV streaming: 99.79% of 680780 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 5 windows, 0 of 12 drafts accepted
+strata serve: lookup chain: 1 of 216 windows, 2 of 2 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 7.3 ms; parked=4 bytes=556083456 evictions=25 snapshot_bytes=138999740 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.5 ms
+strata plan: part 45-48 windows (short read <= 64) 7.3 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (520.6 tok/s), 512 generated in 2052 ms (249.6 tok/s), drafts accepted 307 of 643, 1 checkpoints
+strata serve: KV streaming: 99.78% of 637000 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 9 of 16 drafts accepted
+strata serve: lookup chain: 6 of 209 windows, 2 of 7 chained drafts accepted
+strata serve: conversation cache: parked 564 tokens in 8.8 ms; parked=4 bytes=556088588 evictions=26 snapshot_bytes=139047116 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 76.1 ms
+strata plan: part 45-48 windows (short read <= 64) 7.7 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 100 ms (491.2 tok/s), 512 generated in 1892 ms (270.6 tok/s), drafts accepted 325 of 590, 1 checkpoints
+strata serve: KV streaming: 99.76% of 596820 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 2 of 5 drafts accepted
+strata serve: lookup chain: 3 of 193 windows, 2 of 4 chained drafts accepted
+strata serve: conversation cache: parked 566 tokens in 7.4 ms; parked=4 bytes=556178212 evictions=27 snapshot_bytes=139089364 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.8 ms
+strata plan: part 45-48 windows (short read <= 64) 7.3 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (519.1 tok/s), 512 generated in 2274 ms (225.2 tok/s), drafts accepted 275 of 682, 1 checkpoints
+strata serve: KV streaming: 99.80% of 719230 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 4 windows, 2 of 9 drafts accepted
+strata serve: lookup chain: 1 of 237 windows, 2 of 3 chained drafts accepted
+strata serve: conversation cache: parked 560 tokens in 7.0 ms; parked=4 bytes=556135960 evictions=28 snapshot_bytes=138999740 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.6 ms
+strata plan: part 45-48 windows (short read <= 64) 7.3 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (522.0 tok/s), 512 generated in 1995 ms (256.6 tok/s), drafts accepted 307 of 610, 1 checkpoints
+strata serve: KV streaming: 99.77% of 622060 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 8 of 14 drafts accepted
+strata serve: lookup chain: 0 of 206 windows, 0 of 0 chained drafts accepted
+strata serve: conversation cache: parked 561 tokens in 6.6 ms; parked=4 bytes=556178204 evictions=29 snapshot_bytes=139041984 reused_kv_bytes=0
+strata plan: part 0-45 windows (short read <= 64) 72.9 ms
+strata plan: part 45-48 windows (short read <= 64) 7.3 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 94 ms (521.5 tok/s), 512 generated in 2057 ms (248.9 tok/s), drafts accepted 309 of 693, 1 checkpoints
+strata serve: KV streaming: 99.80% of 695630 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 6 windows, 2 of 12 drafts accepted
+strata serve: lookup chain: 0 of 203 windows, 0 of 0 chained drafts accepted
