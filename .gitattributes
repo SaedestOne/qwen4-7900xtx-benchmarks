@@ -1,0 +1,21 @@
+# Benchmark data is archived byte-for-byte. Line-ending normalisation would change
+# file hashes and make an archived run differ from the bytes it recorded, so all
+# data files are marked binary for git's purposes.
+
+* -text
+
+# Prose and source are normalised to LF.
+*.md      text eol=lf
+*.cff     text eol=lf
+*.py      text eol=lf
+*.ps1     text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+
+# Explicit: recorded artefacts keep their exact bytes.
+*.json    -text
+*.jsonl   -text
+*.log     -text
+*.txt     -text
+*.jinja   -text
+*.sha256  -text

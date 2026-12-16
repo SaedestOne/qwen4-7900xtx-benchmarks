@@ -1,0 +1,30 @@
+# Data license — CC BY 4.0
+
+The benchmark measurements in this repository — every file under `bench-results/`
+and `archive/`, including `results.json`, `outputs.jsonl`, `README.md`, `config.json`,
+`provenance/`, `engine.log`, and the derived tables — are licensed under the
+**Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+
+You are free to:
+
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material for any purpose,
+  even commercially
+
+Under the following terms:
+
+- **Attribution** — you must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. Reasonable attribution for this
+  work is a link to
+  https://github.com/SaedestOne/qwen4-7900xtx-benchmarks
+- **No additional restrictions** — you may not apply legal terms or
+  technological measures that legally restrict others from doing anything the
+  license permits.
+
+No warranties are given. The license may not give you all of the permissions
+necessary for your intended use.
+
+The canonical legal code is at
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code in `tools/` and `.github/` is licensed under MIT — see `LICENSE`.

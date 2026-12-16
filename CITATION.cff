@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these measurements, please cite this archive."
+title: "RX 7900 XTX / Qwen4-35B-A3B Strata benchmark archive"
+abstract: >-
+  Standard-suite benchmark measurements of Qwen4-35B-A3B on a single AMD Radeon
+  RX 7900 XTX 24 GiB (gfx1100), recorded with the Strata `strata bench run`
+  standard protocol (draft.1), across two serving configurations.
+authors:
+  - family-names: "SaedestOne"
+    alias: "SaedestOne"
+    website: "https://github.com/SaedestOne"
+repository-code: "https://github.com/SaedestOne/qwen4-7900xtx-benchmarks"
+url: "https://github.com/SaedestOne/qwen4-7900xtx-benchmarks"
+license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+version: "2026-12-16"
+date-released: "2026-12-16"
+keywords:
+  - benchmark
+  - amd
+  - rx 7900 xtx
+  - gfx1100
+  - qwen
+  - moe
+  - local llm
+  - strata
