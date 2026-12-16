@@ -1,0 +1,77 @@
+﻿strata.cmd : hashing model file 1/1: trunk40.gguf
+At line:9 char:10
++   $out = & $strataCli bench run --url http://127.0.0.1:8080 --suite s ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (hashing model file 1/1: trunk40.gguf:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[1/22] warmup (up to 128 tokens)
+    truncated: prompt 457.256461 tok/s, decode 258.69038 tok/s, first token 0.125 s
+[2/22] performance-short-r1 (up to 512 tokens)
+    truncated: prompt 525.164114 tok/s, decode 248.954585 tok/s, first token 0.11 s
+[3/22] performance-prompt-4k-r1 (up to 512 tokens)
+    truncated: prompt 6418.193304 tok/s, decode 216.756276 tok/s, first token 0.641 s
+[4/22] performance-prompt-16k-r1 (up to 512 tokens)
+    truncated: prompt 7070.977782 tok/s, decode 231.705661 tok/s, first token 2.344 s
+[5/22] performance-short-r2 (up to 512 tokens)
+    truncated: prompt 350.620891 tok/s, decode 246.91358 tok/s, first token 0.141 s
+[6/22] performance-prompt-4k-r2 (up to 512 tokens)
+    truncated: prompt 6405.043341 tok/s, decode 219.601115 tok/s, first token 0.641 s
+[7/22] performance-prompt-16k-r2 (up to 512 tokens)
+    truncated: prompt 7060.296085 tok/s, decode 249.330411 tok/s, first token 2.359 s
+[8/22] performance-short-r3 (up to 512 tokens)
+    truncated: prompt 376.766091 tok/s, decode 260.599583 tok/s, first token 0.125 s
+[9/22] performance-prompt-4k-r3 (up to 512 tokens)
+    truncated: prompt 6197.956382 tok/s, decode 254.106904 tok/s, first token 0.656 s
+[10/22] performance-prompt-16k-r3 (up to 512 tokens)
+    truncated: prompt 7084.145338 tok/s, decode 230.984391 tok/s, first token 2.328 s
+[11/22] sanity-I1 (up to 2048 tokens)
+    completed: prompt 386.579139 tok/s, decode 267.916946 tok/s, first token 0.156 s
+[12/22] sanity-I2 (up to 2048 tokens)
+    completed: prompt 483.743061 tok/s, decode 299.083454 tok/s, first token 0.14 s
+[13/22] sanity-I3 (up to 2048 tokens)
+    completed: prompt 525.821596 tok/s, decode 242.159587 tok/s, first token 0.109 s
+[14/22] sanity-I4 (up to 2048 tokens)
+    completed: prompt 487.238979 tok/s, decode 232.779097 tok/s, first token 0.109 s
+[15/22] sanity-R1 (up to 2048 tokens)
+    completed: prompt 6336.819104 tok/s, decode 160.692213 tok/s, first token 0.641 s
+[16/22] sanity-R2 (up to 2048 tokens)
+    completed: prompt 6158.046413 tok/s, decode 167.342799 tok/s, first token 0.703 s
+[17/22] sanity-R3 (up to 2048 tokens)
+    completed: prompt 7084.434432 tok/s, decode 217.640321 tok/s, first token 2.343 s
+[18/22] sanity-R4 (up to 2048 tokens)
+    completed: prompt 7006.852248 tok/s, decode 245.086966 tok/s, first token 2.375 s
+[19/22] sanity-T1 (up to 2048 tokens)
+    completed: prompt 1116.199199 tok/s, decode 295.429208 tok/s, first token 0.188 s
+[20/22] sanity-T2 (up to 2048 tokens)
+    completed: prompt 1404.109589 tok/s, decode 242.102155 tok/s, first token 0.156 s
+[21/22] sanity-T3 (up to 2048 tokens)
+    completed: prompt 1500.0 tok/s, decode 224.719101 tok/s, first token 0.156 s
+[22/22] sanity-T4 (up to 2048 tokens)
+    completed: prompt 1378.627968 tok/s, decode 270.384453 tok/s, first token 0.157 s
+concurrency round 1/3: four requests released together
+    round 1: 4 completed or capped, 0 failed, 8.562 s
+concurrency round 2/3: four requests released together
+    round 2: 4 completed or capped, 0 failed, 8.484 s
+concurrency round 3/3: four requests released together
+    round 3: 4 completed or capped, 0 failed, 8.718 s
+Strata standard benchmark (strata-qwen38-thinking-v1-draft.1)
+Status: complete. 21 of 21 required requests finished, 0 failed, 0 skipped. Time after the model loaded: 0 min 39 s.
+Machine: AMD Radeon RX 7900 XTX; AMD Ryzen 7 7800X3D 8-Core Processor; 31 GB RAM; Windows 10.0.26300.
+Model: qwen4-35b-a3b-aai, UD-IQ4_XS, context 131072; engine 0.1.49.1; track custom.
+
+Speed (median, min-max, n; the engine's own prompt and decode timings, the client's first-token time):
+  Case        Prompt tok/s                Decode tok/s             TTFT s                Total s            Capped
+  short       n/a                         249.0 (246.9-260.6) n=3  0.12 (0.11-0.14) n=3  2.2 (2.1-2.2) n=3  3/3
+  prompt-4k   6405.0 (6198.0-6418.2) n=3  219.6 (216.8-254.1) n=3  0.64 (0.64-0.66) n=3  3.0 (2.7-3.0) n=3  3/3
+  prompt-16k  7071.0 (7060.3-7084.1) n=3  231.7 (231.0-249.3) n=3  2.34 (2.33-2.36) n=3  4.5 (4.4-4.5) n=3  3/3
+  short is a prompt of about 80 tokens: its prompt rate is dominated by the fixed cost of a request, so it is not shown; read prompt speed from prompt-4k and prompt-16k.
+  Capped = requests that reached the 512-token cap, reasoning and answer together. A capped request's total time is the time to the cap, not to an answer, and it has no first-answer time when it was still reasoning.
+
+Sanity checks: 11 of 12 passed (instruction 3/4, retrieval 4/4, tool calls 4/4).
+  Not passed: I2: the answer is not one strict JSON value (Expecting value: line 1 column 1 (char 0))
+
+Four requests at once (server capacity 1): 239.2, 241.4, 234.9 tok/s in total per round
+
+Report: C:\Projects\MyApp\bench-results\2026-12-12-standard-rx-7900-xtx-ffb805a3\README.md
+Result: C:\Projects\MyApp\bench-results\2026-12-12-standard-rx-7900-xtx-ffb805a3\results.json

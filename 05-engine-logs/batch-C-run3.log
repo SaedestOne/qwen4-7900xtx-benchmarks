@@ -1,0 +1,243 @@
+﻿strata plan: part 0-42 windows (short read <= 64) 93.7 ms
+strata plan: part 42-45 windows (short read <= 64) 10.9 ms
+strata serve: prompt 46 tokens = 0 reused + 46 read in 113 ms (406.9 tok/s), 128 generated in 542 ms (236.1 tok/s), drafts accepted 87 of 143, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (59179 hits / 59187 lookups); 13 more read by the GPU over PCIe or from another GPU (0.0% of all 59200 routed)
+strata serve: KV streaming: 99.20% of 54700 block reads hit VRAM, 1.8 MiB read from RAM
+strata serve: lookup chain: 0 of 42 windows, 0 of 0 chained drafts accepted
+strata plan: part 0-44 windows (short read <= 64) 94.8 ms
+strata plan: part 44-47 windows (short read <= 64) 11.0 ms
+strata serve: prompt 48 tokens = 0 reused + 48 read in 112 ms (430.1 tok/s), 512 generated in 1984 ms (258.0 tok/s), drafts accepted 369 of 619, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (244409 hits / 244421 lookups); 59 more read by the GPU over PCIe or from another GPU (0.0% of all 244480 routed)
+strata serve: KV streaming: 99.76% of 579500 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: lookup chain: 10 of 145 windows, 0 of 12 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4060 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4060 | staged< 1 walk<= 2048 | 549.1 ms
+strata plan: part 4060-4063 windows (short read <= 64) 12.7 ms
+strata plan: heads - | before the first token: 661 rows in 74.9 ms (refill)
+strata serve: prompt 4064 tokens = 0 reused + 4064 read in 643 ms (6319.8 tok/s), 512 generated in 2182 ms (234.7 tok/s), drafts accepted 357 of 608, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (244338 hits / 244369 lookups); 111 more read by the GPU over PCIe or from another GPU (0.0% of all 244480 routed)
+strata serve: KV streaming: 99.71% of 3938540 block reads hit VRAM, 45.9 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 6 drafts accepted
+strata serve: lookup chain: 2 of 156 windows, 0 of 2 chained drafts accepted
+strata KV prefetch: 30 layer prefixes, single existing staging pool
+strata plan: part 0-16354 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 4 stream_all 4 staged 0 walk 0 helped 0 ring 96/-1 first 4096 | staged< 1 walk<= 2048 | 2239.0 ms
+strata plan: part 16354-16357 windows (short read <= 64) 13.0 ms
+strata plan: heads - | before the first token: 661 rows in 75.0 ms (refill)
+strata serve: prompt 16358 tokens = 0 reused + 16358 read in 2334 ms (7009.5 tok/s), 512 generated in 2982 ms (171.7 tok/s), drafts accepted 287 of 588, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (262180 hits / 262205 lookups); 195 more read by the GPU over PCIe or from another GPU (0.1% of all 262400 routed)
+strata serve: KV streaming: 99.25% of 4226060 block reads hit VRAM, 128.5 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 0 of 10 drafts accepted
+strata serve: lookup chain: 4 of 232 windows, 3 of 7 chained drafts accepted
+strata plan: part 0-44 windows (short read <= 64) 91.1 ms
+strata plan: part 44-47 windows (short read <= 64) 10.9 ms
+strata serve: prompt 48 tokens = 0 reused + 48 read in 108 ms (443.1 tok/s), 512 generated in 1959 ms (261.4 tok/s), drafts accepted 372 of 577, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (230646 hits / 230668 lookups); 52 more read by the GPU over PCIe or from another GPU (0.0% of all 230720 routed)
+strata serve: KV streaming: 99.74% of 538810 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 8 of 144 windows, 2 of 11 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4060 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4060 | staged< 1 walk<= 2048 | 557.6 ms
+strata plan: part 4060-4063 windows (short read <= 64) 12.7 ms
+strata plan: heads - | before the first token: 661 rows in 74.6 ms (refill)
+strata serve: prompt 4064 tokens = 0 reused + 4064 read in 651 ms (6238.1 tok/s), 512 generated in 2434 ms (210.3 tok/s), drafts accepted 326 of 547, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (235116 hits / 235129 lookups); 71 more read by the GPU over PCIe or from another GPU (0.0% of all 235200 routed)
+strata serve: KV streaming: 99.70% of 3789550 block reads hit VRAM, 45.5 MiB read from RAM
+strata serve: suffix drafts: 2 windows, 0 of 2 drafts accepted
+strata serve: lookup chain: 8 of 188 windows, 0 of 12 chained drafts accepted
+strata KV prefetch: 30 layer prefixes, single existing staging pool
+strata plan: part 0-16354 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 4 stream_all 4 staged 0 walk 0 helped 0 ring 96/-1 first 4096 | staged< 1 walk<= 2048 | 2253.3 ms
+strata plan: part 16354-16357 windows (short read <= 64) 13.0 ms
+strata plan: heads - | before the first token: 661 rows in 74.8 ms (refill)
+strata serve: prompt 16358 tokens = 0 reused + 16358 read in 2348 ms (6967.6 tok/s), 512 generated in 2666 ms (192.0 tok/s), drafts accepted 307 of 555, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (243770 hits / 243789 lookups); 51 more read by the GPU over PCIe or from another GPU (0.0% of all 243840 routed)
+strata serve: KV streaming: 99.18% of 3928280 block reads hit VRAM, 129.5 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 6 drafts accepted
+strata serve: lookup chain: 5 of 207 windows, 4 of 8 chained drafts accepted
+strata plan: part 0-44 windows (short read <= 64) 91.0 ms
+strata plan: part 44-47 windows (short read <= 64) 10.8 ms
+strata serve: prompt 48 tokens = 0 reused + 48 read in 108 ms (444.1 tok/s), 512 generated in 2550 ms (200.8 tok/s), drafts accepted 312 of 605, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (257510 hits / 257534 lookups); 66 more read by the GPU over PCIe or from another GPU (0.0% of all 257600 routed)
+strata serve: KV streaming: 99.77% of 622760 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 2 of 200 windows, 0 of 3 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4060 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4060 | staged< 1 walk<= 2048 | 549.9 ms
+strata plan: part 4060-4063 windows (short read <= 64) 12.7 ms
+strata plan: heads - | before the first token: 661 rows in 74.4 ms (refill)
+strata serve: prompt 4064 tokens = 0 reused + 4064 read in 643 ms (6316.7 tok/s), 512 generated in 2605 ms (196.5 tok/s), drafts accepted 312 of 609, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (258799 hits / 258822 lookups); 58 more read by the GPU over PCIe or from another GPU (0.0% of all 258880 routed)
+strata serve: KV streaming: 99.73% of 4169600 block reads hit VRAM, 45.5 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 5 drafts accepted
+strata serve: lookup chain: 6 of 200 windows, 0 of 8 chained drafts accepted
+strata KV prefetch: 30 layer prefixes, single existing staging pool
+strata plan: part 0-16354 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 4 stream_all 4 staged 0 walk 0 helped 0 ring 96/-1 first 4096 | staged< 1 walk<= 2048 | 2269.7 ms
+strata plan: part 16354-16357 windows (short read <= 64) 12.9 ms
+strata plan: heads - | before the first token: 661 rows in 75.2 ms (refill)
+strata serve: prompt 16358 tokens = 0 reused + 16358 read in 2364 ms (6918.4 tok/s), 512 generated in 2536 ms (201.9 tok/s), drafts accepted 324 of 603, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (253026 hits / 253050 lookups); 70 more read by the GPU over PCIe or from another GPU (0.0% of all 253120 routed)
+strata serve: KV streaming: 99.17% of 4077160 block reads hit VRAM, 135.7 MiB read from RAM
+strata serve: lookup chain: 2 of 188 windows, 2 of 4 chained drafts accepted
+strata plan: part 0-49 windows (short read <= 64) 105.0 ms
+strata plan: part 49-52 windows (short read <= 64) 10.8 ms
+strata serve: prompt 53 tokens = 0 reused + 53 read in 122 ms (433.8 tok/s), 44 generated in 150 ms (294.0 tok/s), drafts accepted 36 of 52, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (19813 hits / 19818 lookups); 22 more read by the GPU over PCIe or from another GPU (0.1% of all 19840 routed)
+strata serve: KV streaming: 98.34% of 15670 block reads hit VRAM, 1.0 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 5 of 6 drafts accepted
+strata serve: lookup chain: 0 of 10 windows, 0 of 0 chained drafts accepted
+strata plan: part 0-57 windows (short read <= 64) 119.8 ms
+strata plan: part 57-60 windows (short read <= 64) 10.8 ms
+strata serve: prompt 61 tokens = 0 reused + 61 read in 137 ms (446.1 tok/s), 47 generated in 185 ms (253.6 tok/s), drafts accepted 36 of 57, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (22363 hits / 22374 lookups); 26 more read by the GPU over PCIe or from another GPU (0.1% of all 22400 routed)
+strata serve: KV streaming: 98.57% of 19610 block reads hit VRAM, 1.1 MiB read from RAM
+strata serve: lookup chain: 0 of 13 windows, 0 of 0 chained drafts accepted
+strata plan: part 0-52 windows (short read <= 64) 107.4 ms
+strata plan: part 52-55 windows (short read <= 64) 10.5 ms
+strata serve: prompt 56 tokens = 0 reused + 56 read in 124 ms (451.3 tok/s), 72 generated in 281 ms (255.9 tok/s), drafts accepted 55 of 96, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (36770 hits / 36779 lookups); 21 more read by the GPU over PCIe or from another GPU (0.1% of all 36800 routed)
+strata serve: KV streaming: 98.92% of 30680 block reads hit VRAM, 1.3 MiB read from RAM
+strata serve: lookup chain: 0 of 19 windows, 0 of 0 chained drafts accepted
+strata plan: part 0-38 windows (short read <= 64) 74.3 ms
+strata plan: part 38-41 windows (short read <= 64) 10.6 ms
+strata serve: prompt 42 tokens = 0 reused + 42 read in 91 ms (463.1 tok/s), 16 generated in 56 ms (285.6 tok/s), drafts accepted 12 of 18, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (7038 hits / 7039 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 7040 routed)
+strata serve: KV streaming: 97.06% of 5100 block reads hit VRAM, 0.6 MiB read from RAM
+strata serve: lookup chain: 0 of 4 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4056 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4056 | staged< 1 walk<= 2048 | 549.3 ms
+strata plan: part 4056-4059 windows (short read <= 64) 12.7 ms
+strata plan: heads - | before the first token: 661 rows in 74.0 ms (refill)
+strata serve: prompt 4060 tokens = 0 reused + 4060 read in 642 ms (6320.4 tok/s), 26 generated in 102 ms (254.5 tok/s), drafts accepted 20 of 30, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (11834 hits / 11835 lookups); 5 more read by the GPU over PCIe or from another GPU (0.0% of all 11840 routed)
+strata serve: KV streaming: 95.57% of 205400 block reads hit VRAM, 36.7 MiB read from RAM
+strata serve: lookup chain: 0 of 7 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-4056 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 4056 | staged< 1 walk<= 2048 | 553.8 ms
+strata plan: part 4056-4059 windows (short read <= 64) 12.7 ms
+strata plan: heads - | before the first token: 661 rows in 74.3 ms (refill)
+strata serve: prompt 4060 tokens = 0 reused + 4060 read in 647 ms (6275.4 tok/s), 33 generated in 132 ms (250.3 tok/s), drafts accepted 26 of 38, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (15025 hits / 15026 lookups); 14 more read by the GPU over PCIe or from another GPU (0.1% of all 15040 routed)
+strata serve: KV streaming: 96.33% of 256750 block reads hit VRAM, 37.9 MiB read from RAM
+strata serve: lookup chain: 0 of 9 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 30 layer prefixes, single existing staging pool
+strata plan: part 0-16349 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 4 stream_all 4 staged 0 walk 0 helped 0 ring 96/-1 first 4096 | staged< 1 walk<= 2048 | 2266.2 ms
+strata plan: part 16349-16352 windows (short read <= 64) 13.0 ms
+strata plan: heads - | before the first token: 661 rows in 75.1 ms (refill)
+strata serve: prompt 16353 tokens = 0 reused + 16353 read in 2361 ms (6927.7 tok/s), 19 generated in 61 ms (310.8 tok/s), drafts accepted 17 of 17, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (6717 hits / 6717 lookups); 3 more read by the GPU over PCIe or from another GPU (0.0% of all 6720 routed)
+strata serve: KV streaming: 88.19% of 123240 block reads hit VRAM, 58.6 MiB read from RAM
+strata serve: lookup chain: 0 of 4 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 30 layer prefixes, single existing staging pool
+strata plan: part 0-16357 single (lend single want 4096 head 0 chunk 0) ran single | lent 661@4096 | kernels: chunks 4 stream_all 4 staged 0 walk 0 helped 0 ring 96/-1 first 4096 | staged< 1 walk<= 2048 | 2269.5 ms
+strata plan: part 16357-16360 windows (short read <= 64) 12.9 ms
+strata plan: heads - | before the first token: 661 rows in 74.8 ms (refill)
+strata serve: prompt 16361 tokens = 0 reused + 16361 read in 2364 ms (6922.2 tok/s), 198 generated in 868 ms (228.0 tok/s), drafts accepted 139 of 223, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (90763 hits / 90789 lookups); 91 more read by the GPU over PCIe or from another GPU (0.1% of all 90880 routed)
+strata serve: KV streaming: 98.34% of 1473740 block reads hit VRAM, 98.4 MiB read from RAM
+strata serve: lookup chain: 0 of 61 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-191 single (lend single want 256 head 0 chunk 0) ran single | lent 312@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 191 | staged< 1 walk<= 2048 | 186.9 ms
+strata plan: part 191-194 windows (short read <= 64) 11.1 ms
+strata plan: heads - | before the first token: 312 rows in 34.9 ms (refill)
+strata serve: prompt 195 tokens = 0 reused + 195 read in 240 ms (813.8 tok/s), 45 generated in 165 ms (272.8 tok/s), drafts accepted 36 of 56, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (21411 hits / 21420 lookups); 20 more read by the GPU over PCIe or from another GPU (0.1% of all 21440 routed)
+strata serve: KV streaming: 98.40% of 38080 block reads hit VRAM, 2.5 MiB read from RAM
+strata serve: lookup chain: 0 of 11 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-201 single (lend single want 256 head 0 chunk 0) ran single | lent 312@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 201 | staged< 1 walk<= 2048 | 185.7 ms
+strata plan: part 201-204 windows (short read <= 64) 11.2 ms
+strata plan: heads - | before the first token: 312 rows in 35.4 ms (refill)
+strata serve: prompt 205 tokens = 0 reused + 205 read in 239 ms (859.1 tok/s), 57 generated in 261 ms (218.3 tok/s), drafts accepted 42 of 86, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (32883 hits / 32896 lookups); 64 more read by the GPU over PCIe or from another GPU (0.2% of all 32960 routed)
+strata serve: KV streaming: 98.93% of 61950 block reads hit VRAM, 2.7 MiB read from RAM
+strata serve: lookup chain: 0 of 17 windows, 0 of 0 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-218 single (lend single want 256 head 0 chunk 0) ran single | lent 312@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 218 | staged< 1 walk<= 2048 | 185.6 ms
+strata plan: part 218-221 windows (short read <= 64) 11.3 ms
+strata plan: heads - | before the first token: 312 rows in 35.7 ms (refill)
+strata serve: prompt 222 tokens = 0 reused + 222 read in 239 ms (928.9 tok/s), 62 generated in 283 ms (218.8 tok/s), drafts accepted 45 of 95, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.9% (36423 hits / 36447 lookups); 33 more read by the GPU over PCIe or from another GPU (0.1% of all 36480 routed)
+strata serve: KV streaming: 99.04% of 75090 block reads hit VRAM, 2.9 MiB read from RAM
+strata serve: lookup chain: 1 of 19 windows, 0 of 1 chained drafts accepted
+strata KV prefetch: 0 layer prefixes, single existing staging pool
+strata plan: part 0-205 single (lend single want 256 head 0 chunk 0) ran single | lent 312@256 | kernels: chunks 1 stream_all 1 staged 0 walk 0 helped 0 ring 96/-1 first 205 | staged< 1 walk<= 2048 | 184.4 ms
+strata plan: part 205-208 windows (short read <= 64) 11.0 ms
+strata plan: heads - | before the first token: 312 rows in 35.4 ms (refill)
+strata serve: prompt 209 tokens = 0 reused + 209 read in 238 ms (880.0 tok/s), 87 generated in 360 ms (241.5 tok/s), drafts accepted 64 of 117, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (45394 hits / 45408 lookups); 32 more read by the GPU over PCIe or from another GPU (0.1% of all 45440 routed)
+strata serve: KV streaming: 99.18% of 92620 block reads hit VRAM, 3.1 MiB read from RAM
+strata serve: lookup chain: 0 of 25 windows, 0 of 0 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 98.9 ms
+strata plan: part 45-48 windows (short read <= 64) 11.0 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 116 ms (422.5 tok/s), 512 generated in 2152 ms (237.9 tok/s), drafts accepted 351 of 618, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (249184 hits / 249200 lookups); 80 more read by the GPU over PCIe or from another GPU (0.0% of all 249280 routed)
+strata serve: KV streaming: 99.76% of 579920 block reads hit VRAM, 5.6 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: lookup chain: 5 of 161 windows, 0 of 7 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.4 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 108 ms (452.6 tok/s), 512 generated in 2262 ms (226.3 tok/s), drafts accepted 344 of 660, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (264855 hits / 264877 lookups); 83 more read by the GPU over PCIe or from another GPU (0.0% of all 264960 routed)
+strata serve: KV streaming: 99.78% of 631340 block reads hit VRAM, 5.6 MiB read from RAM
+strata serve: lookup chain: 5 of 168 windows, 1 of 6 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.4 ms
+strata plan: part 45-48 windows (short read <= 64) 10.9 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 109 ms (451.4 tok/s), 512 generated in 2464 ms (207.8 tok/s), drafts accepted 325 of 655, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (270270 hits / 270324 lookups); 76 more read by the GPU over PCIe or from another GPU (0.0% of all 270400 routed)
+strata serve: KV streaming: 99.79% of 676800 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 1 drafts accepted
+strata serve: lookup chain: 13 of 190 windows, 0 of 19 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.2 ms
+strata plan: part 45-48 windows (short read <= 64) 10.7 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 108 ms (452.9 tok/s), 512 generated in 2304 ms (222.2 tok/s), drafts accepted 335 of 606, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (250450 hits / 250475 lookups); 85 more read by the GPU over PCIe or from another GPU (0.0% of all 250560 routed)
+strata serve: KV streaming: 99.76% of 591720 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 3 of 177 windows, 0 of 4 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 99.1 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 116 ms (422.0 tok/s), 512 generated in 2258 ms (226.8 tok/s), drafts accepted 342 of 597, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (245692 hits / 245715 lookups); 45 more read by the GPU over PCIe or from another GPU (0.0% of all 245760 routed)
+strata serve: KV streaming: 99.76% of 587090 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 0 of 5 drafts accepted
+strata serve: lookup chain: 7 of 171 windows, 2 of 9 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.6 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 109 ms (450.4 tok/s), 512 generated in 2347 ms (218.1 tok/s), drafts accepted 329 of 583, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (245052 hits / 245079 lookups); 41 more read by the GPU over PCIe or from another GPU (0.0% of all 245120 routed)
+strata serve: KV streaming: 99.76% of 571900 block reads hit VRAM, 5.6 MiB read from RAM
+strata serve: lookup chain: 6 of 183 windows, 1 of 10 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.4 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 109 ms (451.3 tok/s), 512 generated in 2394 ms (213.9 tok/s), drafts accepted 327 of 635, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (262332 hits / 262350 lookups); 50 more read by the GPU over PCIe or from another GPU (0.0% of all 262400 routed)
+strata serve: KV streaming: 99.78% of 638240 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 2 of 185 windows, 1 of 2 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.5 ms
+strata plan: part 45-48 windows (short read <= 64) 10.7 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 108 ms (452.4 tok/s), 512 generated in 2693 ms (190.1 tok/s), drafts accepted 299 of 598, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (261065 hits / 261081 lookups); 39 more read by the GPU over PCIe or from another GPU (0.0% of all 261120 routed)
+strata serve: KV streaming: 99.77% of 621220 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 9 of 218 windows, 1 of 12 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 98.9 ms
+strata plan: part 45-48 windows (short read <= 64) 11.0 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 116 ms (421.9 tok/s), 512 generated in 2215 ms (231.1 tok/s), drafts accepted 347 of 617, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (250815 hits / 250841 lookups); 39 more read by the GPU over PCIe or from another GPU (0.0% of all 250880 routed)
+strata serve: KV streaming: 99.76% of 598930 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 7 of 167 windows, 0 of 10 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.2 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 109 ms (451.6 tok/s), 512 generated in 2041 ms (250.8 tok/s), drafts accepted 361 of 598, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (239951 hits / 239966 lookups); 34 more read by the GPU over PCIe or from another GPU (0.0% of all 240000 routed)
+strata serve: KV streaming: 99.75% of 570860 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 5 of 152 windows, 0 of 8 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 90.9 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 108 ms (454.6 tok/s), 512 generated in 2492 ms (205.5 tok/s), drafts accepted 319 of 599, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (254655 hits / 254677 lookups); 43 more read by the GPU over PCIe or from another GPU (0.0% of all 254720 routed)
+strata serve: KV streaming: 99.77% of 617430 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: lookup chain: 10 of 197 windows, 0 of 15 chained drafts accepted
+strata plan: part 0-45 windows (short read <= 64) 91.1 ms
+strata plan: part 45-48 windows (short read <= 64) 10.8 ms
+strata serve: prompt 49 tokens = 0 reused + 49 read in 108 ms (452.8 tok/s), 512 generated in 2541 ms (201.5 tok/s), drafts accepted 313 of 616, 1 checkpoints
+strata serve: decode expert cache hit rate: 100.0% (261375 hits / 261394 lookups); 46 more read by the GPU over PCIe or from another GPU (0.0% of all 261440 routed)
+strata serve: KV streaming: 99.77% of 625920 block reads hit VRAM, 5.7 MiB read from RAM
+strata serve: suffix drafts: 1 windows, 1 of 1 drafts accepted
+strata serve: lookup chain: 8 of 201 windows, 0 of 12 chained drafts accepted
